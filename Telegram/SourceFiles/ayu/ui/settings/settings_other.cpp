@@ -136,7 +136,7 @@ void AddCryptoDonate(
 	});
 }
 
-void BuildDonations(SectionBuilder &builder) {
+[[maybe_unused]] void BuildDonations(SectionBuilder &builder) {
 	const auto controller = builder.controller();
 	builder.add([=](const BuildContext &ctx) {
 		v::match(ctx, [&](const WidgetContext &wctx) {
@@ -281,7 +281,6 @@ const auto kMeta = BuildHelper({
 	auto ayu = AyuSectionBuilder(builder);
 
 	builder.addSkip();
-	BuildDonations(builder);
 	builder.addSkip();
 	builder.addSubsectionTitle(tr::ayu_CategoryOther());
 	BuildCrashReporting(builder, ayu);

@@ -1,9 +1,9 @@
-#define MyAppShortName "AyuGram"
-#define MyAppName "AyuGram Desktop"
+#define MyAppShortName "HippoGram"
+#define MyAppName "HippoGram Desktop"
 #define MyAppPublisher "Radolyn Labs"
 #define MyAppURL "https://github.com/AyuGram"
-#define MyAppExeName "AyuGram.exe"
-#define MyAppId "53F49750-6209-4FBF-9CA8-7A333C87D666"
+#define MyAppExeName "HippoGram.exe"
+#define MyAppId "D3BADBEA-14D9-46C4-A14F-DDB72CB9DA38"
 #define CurrentYear GetDateTimeString('yyyy','','')
 
 [Setup]

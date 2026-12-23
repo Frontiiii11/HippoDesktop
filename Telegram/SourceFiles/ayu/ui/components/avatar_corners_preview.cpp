@@ -27,8 +27,8 @@ namespace {
 
 constexpr auto kChannelId = ChannelId(2331068091);
 
-const auto kChannelUsername = u"AyuGramReleases"_q;
-const auto kChannelName = u"AyuGram Releases"_q;
+const auto kChannelUsername = u"telegram"_q;
+const auto kChannelName = u"HippoGram"_q;
 const auto kMessageText = u"Better late than never"_q;
 
 } // namespace

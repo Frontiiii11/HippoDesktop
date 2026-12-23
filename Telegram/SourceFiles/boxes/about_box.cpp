@@ -47,11 +47,11 @@ rpl::producer<TextWithEntities> Text() {
 		lt_gpl_link,
 		rpl::single(tr::link(
 			"GNU GPL",
-			"https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE")),
+			"https://github.com/Frontiiii11/AyuGramDesktop/blob/dev/LICENSE")),
 		lt_github_link,
 		rpl::single(tr::link(
 			"GitHub",
-			"https://github.com/AyuGram/AyuGramDesktop")),
+			"https://github.com/Frontiiii11/AyuGramDesktop")),
 		tr::marked);
 }
 
@@ -60,7 +60,7 @@ rpl::producer<TextWithEntities> Text() {
 void AboutBox(
 		not_null<Ui::GenericBox*> box,
 		Window::SessionController *controller) {
-	box->setTitle(rpl::single(u"AyuGram Desktop"_q));
+	box->setTitle(rpl::single(u"HippoGram Desktop"_q));
 
 	auto layout = box->verticalLayout();
 
@@ -92,20 +92,9 @@ void AboutBox(
 	};
 
 	addText(Text());
+	addText(rpl::single(TextWithEntities{ u"HippoGram by Frontiiii11. Based on AyuGram Desktop."_q }));
 
 	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
-	if (controller) {
-		const auto weak = base::make_weak(controller);
-		box->addLeftButton(rpl::single(u"@AyuGramReleases"_q), [=] {
-			box->closeBox();
-			if (const auto strong = weak.get()) {
-				strong->showPeerByLink(Window::PeerByLinkInfo{
-					.usernameOrId = u"ayugramreleases"_q,
-				});
-			}
-		});
-	}
-
 	box->setWidth(st::aboutWidth);
 }
 
@@ -129,7 +118,7 @@ QString telegramFaqLink() {
 namespace {
 
 [[nodiscard]] QString CurrentVersionText(bool withCommit) {
-	auto result = QString::fromLatin1(AppVersionStr);
+	auto result = QString::fromLatin1(HippoVersionStr);
 	if (Core::BuildIsCanary) {
 		result += Core::CanaryVersionSuffix();
 	} else if (cAlphaVersion()) {

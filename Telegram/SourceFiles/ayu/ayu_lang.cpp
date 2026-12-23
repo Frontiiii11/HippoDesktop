@@ -208,6 +208,7 @@ void AyuLanguage::applyLanguageJson(const QJsonDocument &doc) {
 		auto val = json.value(brokenKey).toString().replace(
 			u"&amp;"_q,
 			u"&"_q);
+		val.replace(u"AyuGram"_q, u"HippoGram"_q);
 
 		if (key.endsWith(u"_Android"_q)) {
 			continue;

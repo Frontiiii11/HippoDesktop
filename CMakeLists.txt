@@ -6,6 +6,9 @@
 
 cmake_minimum_required(VERSION 3.25...3.31)
 
+# HippoGram: never pull AyuGram builds over this fork.
+set(DESKTOP_APP_DISABLE_AUTOUPDATE ON CACHE BOOL "" FORCE)
+
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 include(cmake/validate_special_target.cmake)
@@ -19,7 +22,7 @@ endif()
 project(Telegram
     LANGUAGES C CXX
     VERSION ${desktop_app_version_cmake}
-    DESCRIPTION "AyuGram Desktop"
+    DESCRIPTION "HippoGram Desktop"
     HOMEPAGE_URL "https://ayugram.one"
 )
 

@@ -1,3 +1,5 @@
+> **HippoGram** is a modified version of [AyuGram Desktop](https://github.com/AyuGram/AyuGramDesktop) (changed December 2026), licensed under GPLv3.
+
 # AyuGram
 
 ![AyuGram Logo](.github/AyuGram.png) ![AyuChan](.github/AyuChan.png)

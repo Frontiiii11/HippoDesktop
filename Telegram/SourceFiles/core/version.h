@@ -18,11 +18,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #endif // TDESKTOP_ALLOW_CLOSED_ALPHA
 
 // used in Updater.cpp and Setup.iss for Windows
-constexpr auto AppId = "{53F49750-6209-4FBF-9CA8-7A333C87D666}"_cs;
-constexpr auto AppNameOld = "AyuGram for Windows"_cs;
-constexpr auto AppName = "AyuGram Desktop"_cs;
-constexpr auto AppFile = "AyuGram"_cs;
+constexpr auto AppId = "{D3BADBEA-14D9-46C4-A14F-DDB72CB9DA38}"_cs;
+constexpr auto AppNameOld = "HippoGram for Windows"_cs;
+constexpr auto AppName = "HippoGram Desktop"_cs;
+constexpr auto AppFile = "HippoGram"_cs;
 constexpr auto AppVersion = 7005001;
 constexpr auto AppVersionStr = "7.5.1";
+// Shown in the interface. AppVersion above stays the Telegram base version.
+constexpr auto HippoVersionStr = "0.0.1";
 constexpr auto AppBetaVersion = false;
 constexpr auto AppAlphaVersion = TDESKTOP_ALPHA_VERSION;
