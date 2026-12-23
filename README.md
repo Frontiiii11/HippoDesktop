@@ -1,158 +1,72 @@
-> **HippoGram** is a modified version of [AyuGram Desktop](https://github.com/AyuGram/AyuGramDesktop) (changed December 2026), licensed under GPLv3.
+# HippoGram
 
-# AyuGram
+<img src="Telegram/Resources/art/icon256.png" width="128" alt="Логотип HippoGram">
 
-![AyuGram Logo](.github/AyuGram.png) ![AyuChan](.github/AyuChan.png)
+Неофициальный клиент Telegram для компьютера.
 
-[ English  |   [Русский](README-RU.md) ]
+**HippoGram** — это изменённая версия [AyuGram Desktop](https://github.com/AyuGram/AyuGramDesktop) (изменения внесены в декабре 2026 года).
 
-## Features
+## Возможности
 
-- Full ghost mode (flexible)
-- Messages history
-- Anti-recall
-- Font customization
-- Streamer mode
-- Local Telegram Premium
-- Translator
-- Media preview & quick reaction on force click (macOS)
-- Enhanced appearance
+Унаследованы от AyuGram Desktop:
 
-And many more. Check out our [Documentation](https://docs.ayugram.one/desktop/).
+- Гибкий режим призрака
+- История сообщений
+- Сохранение удалённых сообщений
+- Настройка шрифтов
+- Режим стримера
+- Локальный Telegram Premium
+- Переводчик
+- Расширенные настройки внешнего вида
 
-<h3>
-  <details>
-    <summary>Preview</summary>
-    <table>
-      <tr>
-        <td><img src='.github/demos/demo1.png' width='268' alt='Preferences'></td>
-        <td><img src='.github/demos/demo2.png' width='268' alt='AyuGram Options'></td>
-        <td><img src='.github/demos/demo3.png' width='268' alt='Message Filters'></td>
-      </tr>
-      <tr>
-        <td><img src='.github/demos/demo4.png' width='268' alt='Appearance'></td>
-        <td><img src='.github/demos/demo5.png' width='268' alt='Chats'></td>
-      </tr>
-    </table>
-  </details>
-</h3>
+## Что изменено в HippoGram
 
-## Downloads
+- Новое название и иконка
+- Собственная нумерация версий, начиная с 0.0.1
+- Отключено автообновление
+- Убраны ссылки на каналы, сайт и донаты AyuGram
 
-### Windows
+## Скачать
 
-#### Official
+Сборка для Windows x64 находится на странице [Releases](https://github.com/Frontiiii11/AyuGramDesktop/releases).
 
-You can download prebuilt Windows binary from [Releases tab](https://github.com/AyuGram/AyuGramDesktop/releases) or from
-the [Telegram channel](https://t.me/AyuGramReleases).
+Распакуйте архив в отдельную папку и запустите `HippoGram.exe`.
 
-#### Winget
+## Сборка из исходного кода
 
-```bash
-winget install RadolynLabs.AyuGramDesktop
-```
+Инструкция: [docs/building-win.md](docs/building-win.md). Вам понадобятся собственные `api_id` и `api_hash` с сайта https://my.telegram.org.
 
-#### Scoop
+## Важно
 
-```bash
-scoop bucket add extras
-scoop install ayugram
-```
+HippoGram не связан с Telegram и командой AyuGram. Некоторые функции, например режим призрака, нарушают правила Telegram API. Используйте на свой риск.
 
-#### Self-built
+## Благодарности
 
-Follow [official guide](https://github.com/AyuGram/AyuGramDesktop/blob/dev/docs/building-win.md) if you want to
-build by yourself.
+HippoGram основан на работе авторов этих проектов.
 
-### macOS
+### Клиенты Telegram
 
-#### Official
-
-You can download prebuilt macOS package from [Releases tab](https://github.com/AyuGram/AyuGramDesktop/releases).
-
-#### Homebrew
-
-```bash
-brew install --cask ayugram
-```
-
-### Arch Linux
-
-#### From source (recommended)
-
-Install `ayugram-desktop` from [AUR](https://aur.archlinux.org/packages/ayugram-desktop).
-
-#### Prebuilt binaries
-
-Install `ayugram-desktop-bin` from [AUR](https://aur.archlinux.org/packages/ayugram-desktop-bin).
-
-Note: these binaries aren't officially maintained by us.
-
-### NixOS
-
-#### Flake (recommended)
-
-Install `ayugram-desktop` from [ndfined-crp/ayugram-desktop](https://github.com/ndfined-crp/ayugram-desktop)
-
-#### Nixpkgs
-
-Install `ayugram-desktop` from [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=ayugram-desktop)
-
-### ALT Linux
-
-[Sisyphus](https://packages.altlinux.org/en/sisyphus/srpms/ayugram-desktop/)
-
-### Gentoo Linux
-
-See [this repository](https://codeberg.org/OverLessArtem/ayugram-ebuild-gentoo) for installation manual.
-
-### Void Linux
-See [this repository](https://codeberg.org/OverLessArtem/ayugram-template-void) for installation manual.
-
-### EPM
-
-`epm play ayugram`
-
-### Fedora
-
-From [RPM Fusion](https://admin.rpmfusion.org/pkgdb/package/free/ayugram-desktop/) repository.
-
-```bash
-dnf install ayugram-desktop
-```
-
-### Any other Linux distro
-
-Flatpak: https://github.com/0FL01/AyuGramDesktop-flatpak
-
-Or follow the [official guide](https://github.com/AyuGram/AyuGramDesktop/blob/dev/docs/building-linux.md).
-
-## Donation
-
-Enjoy using **AyuGram**? Consider sending us a tip!
-
-[Here's available methods.](https://docs.ayugram.one/donate/)
-
-## Credits
-
-### Telegram clients
-
+- [AyuGram Desktop](https://github.com/AyuGram/AyuGramDesktop)
 - [Telegram Desktop](https://github.com/telegramdesktop/tdesktop)
 - [Kotatogram](https://github.com/kotatogram/kotatogram-desktop)
 - [64Gram](https://github.com/TDesktop-x64/tdesktop)
 - [Forkgram](https://github.com/forkgram/tdesktop)
 
-### Libraries used
+### Библиотеки
 
 - [JSON for Modern C++](https://github.com/nlohmann/json)
 - [SQLite](https://github.com/sqlite/sqlite)
 - [sqlite_orm](https://github.com/fnc12/sqlite_orm)
 - [androidx sources](https://github.com/androidx/androidx)
 
-### Icons
+### Значки интерфейса
 
 - [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736)
 
-### Bots
+### Боты
 
-- [TelegramDB](https://t.me/tgdatabase) for username lookup by ID (until closing free inline mode at 2 April 2026)
+- [TelegramDB](https://t.me/tgdatabase) для поиска имени пользователя по ID
+
+## Лицензия
+
+[GPLv3](LICENSE), как и у исходного проекта. Авторские права на исходный код принадлежат его авторам.
