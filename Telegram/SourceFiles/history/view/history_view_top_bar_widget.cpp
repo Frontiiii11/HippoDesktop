@@ -7,6 +7,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "history/view/history_view_top_bar_widget.h"
 
+#include "window/hippo_notes.h"
+#include "window/hippo_games.h"
+
 #include "api/api_chat_participants.h"
 #include "apiwrap.h"
 #include "base/call_delayed.h"
@@ -38,6 +41,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "info/profile/info_profile_values.h"
 #include "info/info_controller.h"
 #include "info/info_memento.h"
+#include "lang/lang_instance.h" // Lang::Id
 #include "lang/lang_keys.h"
 #include "main/main_session.h"
 #include "mainwidget.h"
@@ -244,6 +248,27 @@ TopBarWidget::TopBarWidget(
 			update();
 		}, lifetime());
 	}
+
+	HippoGames::Watch(&session());
+	HippoGames::Updates() | rpl::on_next([=] {
+		if (_activeChat.key.peer() && _activeChat.key.peer()->isUser()) {
+			updateOnlineDisplay();
+		}
+	}, lifetime());
+	session().changes().peerUpdates(
+		Data::PeerUpdate::Flag::About
+	) | rpl::filter([=](const Data::PeerUpdate &update) {
+		return (_activeChat.key.peer() == update.peer) && update.peer->isUser();
+	}) | rpl::on_next([=] {
+		updateOnlineDisplay();
+	}, lifetime());
+
+	session().data().sendActionManager().typingElsewhereUpdated(
+	) | rpl::filter([=](not_null<UserData*> user) {
+		return (_activeChat.key.peer() == user);
+	}) | rpl::on_next([=] {
+		updateOnlineDisplay();
+	}, lifetime());
 
 	using UpdateFlag = Data::PeerUpdate::Flag;
 	session().changes().peerUpdates(
@@ -2036,6 +2061,7 @@ void TopBarWidget::updateOnlineDisplay() {
 	QString text;
 	const auto now = base::unixtime::now();
 	bool titlePeerTextOnline = false;
+	auto elsewhereLeft = crl::time(0);
 	if (const auto user = peer->asUser()) {
 		if (session().supportMode()
 			&& !session().supportHelper().infoCurrent(user).text.empty()) {
@@ -2044,6 +2070,15 @@ void TopBarWidget::updateOnlineDisplay() {
 		} else {
 			text = Data::OnlineText(user, now);
 			titlePeerTextOnline = Data::OnlineTextActive(user, now);
+			const auto elsewhere = session().data().sendActionManager(
+			).typingElsewhere(user);
+			if (elsewhere.history && !user->isSelf() && !user->isBot()) {
+				text = (Lang::Id().startsWith(u"ru"_q)
+					? u"печатает в «%1»"_q
+					: u"typing in “%1”"_q).arg(elsewhere.history->peer->name());
+				titlePeerTextOnline = true;
+				elsewhereLeft = elsewhere.until - crl::now();
+			}
 		}
 	} else if (const auto chat = peer->asChat()) {
 		if (!chat->amIn()) {
@@ -2122,6 +2157,23 @@ void TopBarWidget::updateOnlineDisplay() {
 			text = channel->isMegagroup() ? tr::lng_group_status(tr::now) : tr::lng_channel_status(tr::now);
 		}
 	}
+	if (const auto user = _activeChat.key.peer()->asUser()) {
+		if (!user->isSelf() && !user->isBot()) {
+			const auto game = HippoGames::FriendStatus(user);
+			if (!game.isEmpty() && !elsewhereLeft) {
+				text = (Lang::Id().startsWith(u"ru"_q)
+					? u"играет в %1 · Steam"_q
+					: u"playing %1 · Steam"_q).arg(game);
+				titlePeerTextOnline = true;
+			}
+			// Ask Steam again in a minute while the chat stays open.
+			elsewhereLeft = elsewhereLeft ? elsewhereLeft : 60 * crl::time(1000);
+		}
+		const auto note = HippoNotes::Get(user->id.value);
+		if (!note.isEmpty() && !user->isSelf()) {
+			text += u" · 📝 "_q + note.simplified();
+		}
+	}
 	if (_titlePeerText.toString() != text) {
 		_titlePeerText.setText(st::dialogsTextStyle, text);
 		_titlePeerTextOnline = titlePeerTextOnline;
@@ -2129,6 +2181,9 @@ void TopBarWidget::updateOnlineDisplay() {
 		update();
 	}
 	updateOnlineDisplayTimer();
+	if (elsewhereLeft > 0) {
+		updateOnlineDisplayIn(elsewhereLeft + 100);
+	}
 }
 
 void TopBarWidget::updateOnlineDisplayTimer() {

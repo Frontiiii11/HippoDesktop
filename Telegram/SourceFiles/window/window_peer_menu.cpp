@@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "window/window_peer_menu.h"
 
+#include "ayu/ayu_settings.h"
+
 #include "api/api_blocked_peers.h"
 #include "api/api_chat_filters.h"
 #include "api/api_chat_participants.h"
@@ -138,6 +140,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_chat_helpers.h"
 #include "styles/style_credits.h"
 #include "styles/style_layers.h"
+
+#include "window/hippo_notes.h"
+#include "window/hippo_games.h"
 #include "styles/style_menu_icons.h"
 #include "styles/style_premium.h"
 #include "styles/style_share_box.h"
@@ -349,6 +354,9 @@ private:
 	void addToggleTopicClosed();
 	void addExportChat();
 	void addTranslate();
+	void addHippoAutoTranslate();
+	void addHippoNote();
+	void addHippoGames();
 	void addReport();
 	void addNewContact();
 	void addShareContact();
@@ -1133,6 +1141,83 @@ void Filler::addExportChat() {
 		tr::lng_profile_export_chat(tr::now),
 		[=] { PeerMenuExportChat(navigation, peer); },
 		&st::menuIconExport);
+}
+
+void Filler::addHippoGames() {
+	const auto user = _peer ? _peer->asUser() : nullptr;
+	if (!user || user->isBot()) {
+		return;
+	}
+	const auto controller = _controller;
+	_addAction(Lang::Id().startsWith(u"ru"_q) ? u"Игры"_q : u"Games"_q, [=] {
+		HippoGames::ShowBox(controller, user);
+	}, &st::menuIconManage);
+}
+
+void Filler::addHippoNote() {
+	const auto user = _peer ? _peer->asUser() : nullptr;
+	if (!user || user->isSelf() || user->isBot()) {
+		return;
+	}
+	const auto id = user->id.value;
+	const auto russian = Lang::Id().startsWith(u"ru"_q);
+	const auto title = russian ? u"Заметка"_q : u"Note"_q;
+	const auto controller = _controller;
+	_addAction(title, [=] {
+		controller->uiShow()->show(Box([=](not_null<Ui::GenericBox*> box) {
+			box->setTitle(rpl::single(title));
+			const auto field = box->addRow(object_ptr<Ui::InputField>(
+				box,
+				st::defaultInputField,
+				rpl::single(russian
+					? u"Видите только вы"_q
+					: u"Only you can see it"_q),
+				HippoNotes::Get(id)));
+			field->setMaxLength(200);
+			box->setFocusCallback([=] { field->setFocusFast(); });
+			box->addButton(tr::lng_settings_save(), [=] {
+				HippoNotes::Set(id, field->getLastText().trimmed());
+				user->session().changes().peerUpdated(
+					user,
+					Data::PeerUpdate::Flag::OnlineStatus);
+				box->closeBox();
+			});
+			box->addButton(tr::lng_cancel(), [=] { box->closeBox(); });
+		}));
+	}, &st::menuIconEdit);
+}
+
+void Filler::addHippoAutoTranslate() {
+	if (!Core::App().settings().translateChatEnabled() || _peer->isSelf()) {
+		return;
+	}
+	const auto peer = _peer;
+	const auto enabled = peer->hippoAutoTranslate();
+	const auto russian = Lang::Id().startsWith(u"ru"_q);
+	const auto text = enabled
+		? (russian ? u"Выключить автоперевод"_q : u"Turn off auto-translate"_q)
+		: (russian ? u"Включить автоперевод"_q : u"Turn on auto-translate"_q);
+	const auto controller = _controller;
+	_addAction(text, [=] {
+		if (!enabled
+			&& !peer->session().premium()
+			&& AyuSettings::getInstance().translationProvider()
+				== TranslationProvider::Telegram) {
+			controller->showToast(russian
+				? u"Выберите в настройках переводчик Google или Yandex."_q
+				: u"Choose Google or Yandex translator in settings."_q);
+			return;
+		}
+		peer->setHippoAutoTranslate(!enabled);
+		if (!enabled) {
+			peer->saveTranslationDisabled(false);
+		}
+		if (const auto history = peer->owner().historyLoaded(peer)) {
+			history->translateTo(enabled
+				? LanguageId()
+				: Core::App().settings().translateTo());
+		}
+	}, &st::menuIconTranslate);
 }
 
 void Filler::addTranslate() {
@@ -2025,6 +2110,9 @@ void Filler::fillHistoryActions() {
 	addViewDiscussion();
 	addDirectMessages();
 	addExportChat();
+	addHippoAutoTranslate();
+	addHippoNote();
+	addHippoGames();
 	addTranslate();
 	addReport();
 	addClearHistory();

@@ -55,7 +55,27 @@ public:
 
 	void clear();
 
+	// HippoGram: what a user is doing right now in a group we share.
+	struct Elsewhere {
+		History *history = nullptr;
+		crl::time until = 0;
+	};
+	[[nodiscard]] Elsewhere typingElsewhere(not_null<UserData*> user) const;
+	[[nodiscard]] rpl::producer<not_null<UserData*>> typingElsewhereUpdated() const;
+
 private:
+	void trackElsewhere(
+		not_null<History*> history,
+		not_null<UserData*> user,
+		const MTPSendMessageAction &action,
+		TimeId when);
+	void forgetElsewhere(
+		not_null<History*> history,
+		not_null<UserData*> user);
+
+	base::flat_map<not_null<UserData*>, Elsewhere> _elsewhere;
+	rpl::event_stream<not_null<UserData*>> _elsewhereUpdate;
+
 	bool callback(crl::time now);
 	[[nodiscard]] SendActionPainter *lookupPainter(
 		not_null<History*> history,

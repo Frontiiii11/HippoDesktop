@@ -50,6 +50,7 @@ void SendActionManager::registerFor(
 		not_null<UserData*> user,
 		const MTPSendMessageAction &action,
 		TimeId when) {
+	trackElsewhere(history, user, action, when);
 	if (history->peer->isSelf()) {
 		return;
 	}
@@ -100,6 +101,7 @@ void SendActionManager::repliesPainterRemoved(
 void SendActionManager::repliesPaintersClear(
 		not_null<History*> history,
 		not_null<UserData*> user) {
+	forgetElsewhere(history, user);
 	auto &map = _painters[history];
 	for (auto i = map.begin(); i != map.end();) {
 		if (auto strong = i->second.lock()) {
@@ -147,7 +149,50 @@ void SendActionManager::updateSpeakingAnimation(not_null<History*> history) {
 }
 
 void SendActionManager::clear() {
+	_elsewhere.clear();
 	_sendActions.clear();
+}
+
+SendActionManager::Elsewhere SendActionManager::typingElsewhere(
+		not_null<UserData*> user) const {
+	const auto i = _elsewhere.find(user);
+	return (i != end(_elsewhere) && i->second.until > crl::now())
+		? i->second
+		: Elsewhere();
+}
+
+rpl::producer<not_null<UserData*>> SendActionManager::typingElsewhereUpdated() const {
+	return _elsewhereUpdate.events();
+}
+
+void SendActionManager::trackElsewhere(
+		not_null<History*> history,
+		not_null<UserData*> user,
+		const MTPSendMessageAction &action,
+		TimeId when) {
+	const auto peer = history->peer;
+	if (!peer->isChat() && !peer->isMegagroup()) {
+		return;
+	} else if (action.type() == mtpc_sendMessageCancelAction) {
+		forgetElsewhere(history, user);
+		return;
+	} else if (!when || action.type() == mtpc_speakingInGroupCallAction) {
+		return;
+	}
+	// Telegram repeats the update while the user keeps typing.
+	constexpr auto kTimeout = crl::time(6000);
+	_elsewhere[user] = Elsewhere{ history.get(), crl::now() + kTimeout };
+	_elsewhereUpdate.fire_copy(user);
+}
+
+void SendActionManager::forgetElsewhere(
+		not_null<History*> history,
+		not_null<UserData*> user) {
+	const auto i = _elsewhere.find(user);
+	if (i != end(_elsewhere) && i->second.history == history.get()) {
+		_elsewhere.erase(i);
+		_elsewhereUpdate.fire_copy(user);
+	}
 }
 
 } // namespace Data

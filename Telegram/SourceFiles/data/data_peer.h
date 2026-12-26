@@ -489,6 +489,9 @@ public:
 	[[nodiscard]] bool canTransferGifts() const;
 	[[nodiscard]] bool canExportChatHistory() const;
 	[[nodiscard]] bool autoTranslation() const;
+	// HippoGram: auto-translation the user enabled for this chat.
+	[[nodiscard]] bool hippoAutoTranslate() const;
+	void setHippoAutoTranslate(bool enabled);
 
 	// Returns true if about text was changed.
 	bool setAbout(const QString &newAbout);

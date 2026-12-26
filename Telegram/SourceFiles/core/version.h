@@ -25,6 +25,6 @@ constexpr auto AppFile = "HippoGram"_cs;
 constexpr auto AppVersion = 7005001;
 constexpr auto AppVersionStr = "7.5.1";
 // Shown in the interface. AppVersion above stays the Telegram base version.
-constexpr auto HippoVersionStr = "0.0.1";
+constexpr auto HippoVersionStr = "0.0.2";
 constexpr auto AppBetaVersion = false;
 constexpr auto AppAlphaVersion = TDESKTOP_ALPHA_VERSION;

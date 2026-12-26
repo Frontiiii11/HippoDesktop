@@ -114,7 +114,9 @@ bool TranslateTracker::add(
 		bool skipDependencies) {
 	Expects(_addedInBunch >= 0);
 
-	if ((item->out() && !item->history()->peer->autoTranslation())
+	if ((item->out()
+			&& (!item->history()->peer->autoTranslation()
+				|| item->history()->peer->hippoAutoTranslate()))
 		|| item->isService()
 		|| !item->isRegular()
 		|| item->isOnlyEmojiAndSpaces()) {
@@ -549,7 +551,11 @@ void TranslateTracker::checkRecognized(const std::vector<LanguageId> &skip) {
 		0,
 		ranges::plus(),
 		p);
-	if (count < kEnoughForTranslation) {
+	if (_history->peer->hippoAutoTranslate() && translatable > 0) {
+		// One foreign message is enough in a chat the user chose.
+		_history->translateOfferFrom(
+			ranges::max_element(languages, ranges::less(), p)->first);
+	} else if (count < kEnoughForTranslation) {
 		// Don't change offer by small amount of messages.
 	} else if (translatable >= threshold) {
 		_history->translateOfferFrom(

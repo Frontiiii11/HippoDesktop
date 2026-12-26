@@ -37,6 +37,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "main/main_app_config.h"
 #include "main/main_domain.h"
 #include "main/main_session.h"
+#include "settings.h" // cWorkingDir
+#include "ayu/ayu_settings.h"
 #include "main/main_session_settings.h"
 #include "mtproto/mtproto_config.h"
 #include "storage/file_download.h"
@@ -775,7 +777,56 @@ bool PeerData::canExportChatHistory() const {
 	return false;
 }
 
+namespace {
+
+// One "account:peer" pair per line, kept only on this computer.
+[[nodiscard]] QString HippoTranslatePath() {
+	return cWorkingDir() + u"tdata/hippo_autotranslate.txt"_q;
+}
+
+[[nodiscard]] QStringList &HippoTranslateList() {
+	static auto result = [] {
+		auto file = QFile(HippoTranslatePath());
+		return file.open(QIODevice::ReadOnly)
+			? QString::fromUtf8(file.readAll()).split('\n', Qt::SkipEmptyParts)
+			: QStringList();
+	}();
+	return result;
+}
+
+[[nodiscard]] QString HippoTranslateKey(not_null<const PeerData*> peer) {
+	return QString::number(peer->session().userPeerId().value)
+		+ ':'
+		+ QString::number(peer->id.value);
+}
+
+} // namespace
+
+bool PeerData::hippoAutoTranslate() const {
+	return HippoTranslateList().contains(HippoTranslateKey(this));
+}
+
+void PeerData::setHippoAutoTranslate(bool enabled) {
+	auto &list = HippoTranslateList();
+	const auto key = HippoTranslateKey(this);
+	list.removeAll(key);
+	if (enabled) {
+		list.push_back(key);
+	}
+	auto file = QFile(HippoTranslatePath());
+	if (file.open(QIODevice::WriteOnly)) {
+		file.write(list.join('\n').toUtf8());
+	}
+}
+
 bool PeerData::autoTranslation() const {
+	// Whole-chat translation through Telegram itself is a Premium feature.
+	if (hippoAutoTranslate()
+		&& (session().premium()
+			|| AyuSettings::getInstance().translationProvider()
+				!= TranslationProvider::Telegram)) {
+		return true;
+	}
 	if (const auto channel = asChannel()) {
 		return channel->autoTranslation();
 	}

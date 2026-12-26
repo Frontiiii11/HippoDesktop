@@ -1243,7 +1243,8 @@ void InitialLoadTheme() {
 }
 
 bool ApplyDefaultNightMode() {
-	const auto NightByDefault = Platform::IsMacStoreBuild();
+	// HippoGram: new installs start with the purple dark theme.
+	const auto NightByDefault = true;
 	if (!NightByDefault
 		|| Window::Theme::IsNightMode()
 		|| _themeKeyDay
@@ -1252,6 +1253,7 @@ bool ApplyDefaultNightMode() {
 		return false;
 	}
 	Core::App().startSettingsAndBackground();
+	Core::App().settings().setSystemDarkModeEnabled(false);
 	Window::Theme::ToggleNightMode();
 	Window::Theme::KeepApplied();
 	return true;
