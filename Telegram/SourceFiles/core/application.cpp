@@ -1407,7 +1407,7 @@ bool Application::openInternalUrl(const QString &url, QVariant context) {
 }
 
 QString Application::changelogLink() const {
-	return u"https://github.com/Frontiiii11/AyuGramDesktop/releases"_q;
+	return u"https://github.com/Frontiiii11/HippoDesktop/releases"_q;
 }
 
 bool Application::openCustomUrl(

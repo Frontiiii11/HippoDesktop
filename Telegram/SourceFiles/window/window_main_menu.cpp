@@ -401,7 +401,7 @@ MainMenu::MainMenu(
 
 	_telegram->setMarkedText(tr::link(
 		u"HippoGram Desktop"_q,
-		u"https://github.com/Frontiiii11/AyuGramDesktop"_q));
+		u"https://github.com/Frontiiii11/HippoDesktop"_q));
 	_telegram->setLinksTrusted();
 	// The canary version is too long for the "Version {version}" form.
 	_version->setMarkedText(

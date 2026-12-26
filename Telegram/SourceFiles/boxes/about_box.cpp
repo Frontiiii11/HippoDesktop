@@ -47,11 +47,11 @@ rpl::producer<TextWithEntities> Text() {
 		lt_gpl_link,
 		rpl::single(tr::link(
 			"GNU GPL",
-			"https://github.com/Frontiiii11/AyuGramDesktop/blob/dev/LICENSE")),
+			"https://github.com/Frontiiii11/HippoDesktop/blob/dev/LICENSE")),
 		lt_github_link,
 		rpl::single(tr::link(
 			"GitHub",
-			"https://github.com/Frontiiii11/AyuGramDesktop")),
+			"https://github.com/Frontiiii11/HippoDesktop")),
 		tr::marked);
 }
 
