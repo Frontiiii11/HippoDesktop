@@ -28,7 +28,7 @@
 
 ## Скачать
 
-Сборка для Windows x64 находится на странице [Releases](https://github.com/Frontiiii11/AyuGramDesktop/releases) 📢 [Наш Telegram-канал](https://t.me/h1ppogram)
+Сборка для Windows x64 находится на странице [Releases](https://github.com/Frontiiii11/AyuGramDesktop/releases) 📢 [Наш Telegram-канал](https://t.me/h1ppogram).
 
 Распакуйте архив в отдельную папку и запустите `HippoGram.exe`.
 
